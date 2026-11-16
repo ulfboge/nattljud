@@ -22103,6 +22103,37 @@
 "sv":"",
 "parent":9079,
 "iconic":"Aves"
+},
+"60780":{
+"name":"Operophtera brumata",
+"rank":"species",
+"sv":"Mindre frostfjäril",
+"parent":60781,
+"iconic":"Insecta",
+"photo":{
+"src":"https://inaturalist-open-data.s3.amazonaws.com/photos/166565664/medium.jpg",
+"artist":"(c) Michał Brzeziński, some rights reserved (CC BY-NC), uploaded by Michał Brzeziński",
+"license":"CC-BY-NC",
+"page":"https://www.inaturalist.org/photos/166565664"
+},
+"wiki":{
+"extract":"<b>Mindre frostfjäril</b> (<i>Operophtera brumata</i>) är en fjärilsart som först beskrevs av Carl von Linné 1758. Mindre frostfjäril ingår i släktet <i>Operophtera</i> och familjen mätare, Geometridae. Arten är reproducerande i Sverige. Inga underarter finns listade i Catalogue of Life.",
+"url":"https://sv.wikipedia.org/wiki/Mindre_frostfjäril"
+}
+},
+"123063":{
+"name":"Operophterini",
+"rank":"tribe",
+"sv":"",
+"parent":123032,
+"iconic":"Insecta"
+},
+"60781":{
+"name":"Operophtera",
+"rank":"genus",
+"sv":"",
+"parent":123063,
+"iconic":"Insecta"
 }
 },
 "names":{
@@ -29330,6 +29361,22 @@
 "id":1006556,
 "name":"Ranunculus",
 "sv":"Ranunkler"
+},
+"Operophtera brumata":{
+"id":215774,
+"name":"Operophtera brumata",
+"sv":"Allmän frostfjäril"
+},
+"Operophtera":{
+"id":1004236,
+"name":"Operophtera",
+"sv":""
+},
+"Operophterini":{},
+"Tilia":{
+"id":1006396,
+"name":"Tilia",
+"sv":"Lindar"
 }
 }
 }
