@@ -22134,6 +22134,30 @@
 "sv":"",
 "parent":123063,
 "iconic":"Insecta"
+},
+"7046":{
+"name":"Aythya fuligula",
+"rank":"species",
+"sv":"Vigg",
+"parent":7043,
+"iconic":"Aves",
+"photo":{
+"src":"https://inaturalist-open-data.s3.amazonaws.com/photos/110387197/medium.jpg",
+"artist":"(c) Irina Krug, some rights reserved (CC BY-NC), uploaded by Irina Krug",
+"license":"CC-BY-NC",
+"page":"https://www.inaturalist.org/photos/110387197"
+},
+"wiki":{
+"extract":"<b>Vigg</b> (<i>Aythya fuligula</i>) är en fågel som tillhör gruppen dykänder inom familjen änder. Viggen är en ganska liten och kompakt dykand där den adulta hanen är kontrastrikt svart och vit med en tydlig hängande tofs på huvudet. Honan är brunaktig och har en mindre tydlig tofs. Båda könen har gul iris och ljust gråblå näbb med svart näbbnagel. Viggen är en palearktisk häckfågel som häckar från Island i väster till Kamtjatka i öster och merparten är...",
+"url":"https://sv.wikipedia.org/wiki/Vigg"
+}
+},
+"7043":{
+"name":"Aythya",
+"rank":"genus",
+"sv":"",
+"parent":6912,
+"iconic":"Aves"
 }
 },
 "names":{
@@ -29382,6 +29406,16 @@
 "id":3000446,
 "name":"Polypodiales",
 "sv":"Stensöteordningen"
+},
+"Aythya fuligula":{
+"id":266759,
+"name":"Aythya fuligula",
+"sv":"Ob. bergand/vigg"
+},
+"Aythya":{
+"id":1001447,
+"name":"Aythya",
+"sv":""
 }
 }
 }
