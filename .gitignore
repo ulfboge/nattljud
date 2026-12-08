@@ -3,3 +3,4 @@ __pycache__/
 /audio/
 exports/
 data/ap2_template*.xls
+/.sos/

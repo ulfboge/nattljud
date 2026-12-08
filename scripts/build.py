@@ -33,7 +33,7 @@ from collections import OrderedDict
 from datetime import date, datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import smhi, artportalen, artportalen_fynd, inat, ebird  # noqa: E402
+import smhi, artportalen, artportalen_fynd, artportalen_api, inat, ebird  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "results")
@@ -405,6 +405,9 @@ def add_inat(species, sites, use_inat=True, online=True):
     if eb:
         print(f"  eBird: {len(eb)} rader")
     ap = artportalen_fynd.read(AP_DIRS)
+    # Egna fynd via Artdatabankens API (om nycklar finns, annars senast sparade). Samma fynd-id räknas en gång.
+    seen_ap = {a["id"] for a in ap}
+    ap += [a for a in artportalen_api.read() if a["id"] not in seen_ap]
     if ap:
         # Detektorfynd som rapporterats till Artportalen (art som detektorn har, inom en lokal) och fynd som
         # redan finns i iNaturalist (samma taxon och dag) hoppas över, så att inget visas två gånger.

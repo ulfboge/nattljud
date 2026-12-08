@@ -26,7 +26,29 @@ jobs:
           python-version: "3.12"
 
       - name: Bygg
+        env:
+          # Egna Artportalen-fynd via Artdatabankens API (scripts/artportalen_api.py). Saknas hemligheterna
+          # används senast sparade fynd i data/artportalen_api.json.
+          SOS_API_KEY: ${{ secrets.SOS_API_KEY }}
+          SOS_CLIENT_ID: ${{ secrets.SOS_CLIENT_ID }}
+          SOS_CLIENT_SECRET: ${{ secrets.SOS_CLIENT_SECRET }}
+          SOS_REFRESH_TOKEN: ${{ secrets.SOS_REFRESH_TOKEN }}
+          SOS_TOKEN_OUT: ${{ runner.temp }}/sos_refresh_token
         run: python scripts/build.py
+
+      # Refresh-token byts ut vid varje inloggning – spara den nya som hemlighet till nästa körning.
+      # Kräver en personlig token (fine-grained, repot nattljud, Secrets: Read and write) i SECRETS_PAT.
+      - name: Spara ny refresh-token
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          f="${{ runner.temp }}/sos_refresh_token"
+          if [ -s "$f" ]; then
+            if [ -z "$GH_TOKEN" ]; then echo "::warning::Ny refresh-token men SECRETS_PAT saknas"; exit 0; fi
+            gh secret set SOS_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$f"
+            echo "SOS_REFRESH_TOKEN uppdaterad"
+          fi
 
       - name: Har innehållet ändrats?
         id: diff
@@ -48,5 +70,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add docs/data data
-          git commit -m "Automatisk uppdatering av data (iNaturalist m.m.)"
+          git commit -m "Automatisk uppdatering av data (iNaturalist, Artportalen m.m.)"
           git push
