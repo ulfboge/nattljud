@@ -56,8 +56,9 @@ def _conf():
         with open(TOKEN, encoding="utf-8") as f:
             c["SOS_REFRESH_TOKEN"] = json.load(f).get("refresh_token") or c.get("SOS_REFRESH_TOKEN")
     for k in ("SOS_API_KEY", "SOS_CLIENT_ID", "SOS_CLIENT_SECRET", "SOS_REFRESH_TOKEN"):
-        if os.environ.get(k, "").strip():
-            c[k] = os.environ[k].strip()
+        v = os.environ.get(k, "").strip("\ufeff \r\n\t")  # gh secret set via pipe kan ge BOM/radbrytning
+        if v:
+            c[k] = v
     return c
 
 
