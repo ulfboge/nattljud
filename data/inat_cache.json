@@ -1,6 +1,6 @@
 {
 "user":"ulfboge",
-"fetched":"2026-12-08 09:35",
+"fetched":"2026-12-14 20:55",
 "observations":[
 {
 "id":228321,
@@ -5460,7 +5460,7 @@
 },
 {
 "id":368000346,
-"taxon":47922,
+"taxon":184884,
 "date":"2026-06-03",
 "time":"13:01",
 "lat":59.40062,
@@ -8331,7 +8331,7 @@
 "lon":18.776096,
 "acc":null,
 "obscured":false,
-"quality":"needs_id",
+"quality":"research",
 "place":"Ljusterö",
 "photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/691264869/medium.jpg",
 "license":"cc-by-nc",
@@ -13853,7 +13853,7 @@
 "obscured":false,
 "quality":"research",
 "place":"Nyköping",
-"photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/772273560/medium.jpg",
+"photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/774476906/medium.jpg",
 "license":"cc-by-nc",
 "sounds":0,
 "country":"SE"
